@@ -3,6 +3,13 @@
 # lo que permite reducir el tamaño final de la imagen.
 FROM node:22-alpine
 
+# ==================== FIX OSV-SCANNER (UD02) ====================
+# La base node:22-alpine (Alpine 3.25) trae busybox 1.38.0-r9 con
+# 4 vulnerabilidades (1 High, 2 Medium, 1 Low) corregidas en 1.38.0-r13.
+# FIX: se aplican las actualizaciones de seguridad de Alpine.
+RUN apk upgrade --no-cache
+# ================================================================
+
 # Establece /app como directorio de trabajo dentro del contenedor.
 # Los siguientes comandos se ejecutarán tomando esta ruta como referencia.
 WORKDIR /app
